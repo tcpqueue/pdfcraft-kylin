@@ -1,0 +1,255 @@
+# PdfCraft Kylin additional interface strings.
+	1 line	1 行
+	A form field has text that can't be kept yet.	有一个表单字段包含暂时无法保留的文本。
+	A script edited here can be at most 256 KiB long; that change wasn't made.	此处编辑的脚本最多为 256 KiB，本次更改未应用。
+	Accept or reject the OCR review before closing this document	请先接受或放弃 OCR 校对结果，再关闭文档
+	Accept or reject the OCR review of the other document before running OCR here	请先接受或放弃另一份文档的 OCR 校对结果，再对当前文档执行 OCR
+	Accessibility results	无障碍检查结果
+	Action	操作
+	Action name	操作名称
+	Add tab to group	将标签页加入分组
+	Add tab to new group	将标签页加入新分组
+	Added text frame	已添加文本框
+	Answer	回答
+	Are you Sure you want to delete these {n} pages?	确定删除这 {n} 页吗？
+	Are you Sure you want to delete this page?	确定删除此页吗？
+	At most (MB)	最大大小（MB）
+	Background removal	去除底色
+	Black and white (binarize)	黑白（二值化）
+	Bold is determined by the selected document font	是否加粗取决于所选文档字体
+	Bookmark	书签
+	Bookmarks nested too deep to list could not be copied, so nothing was cut.	书签嵌套过深，无法复制，因此未剪切任何内容。
+	Bookmarks nested too deep to list were left out of the copy.	复制时已略过嵌套过深的书签。
+	Bottom margin	下边距
+	Built-in	内置
+	By name at time, date	由签名者于指定日期和时间签署
+	Calculating…	正在计算…
+	Calculation	计算
+	Calculation order links	计算顺序连线
+	Camera image	相机图像
+	Cancel re-read	取消重新识别
+	Card size	卡片大小
+	Category	类别
+	Certificate chain	证书链
+	Certificate details	证书详情
+	Checking Options ({on} of {all} in all categories)	检查选项（所有类别共 {all} 项，已选 {on} 项）
+	Choices	选项
+	Choose a photo	选择照片
+	Cleaning up scans	正在清理扫描件
+	Cleans up the scanned pictures in place: recognized text, comments and links on the pages stay as they are.	直接清理页面上的扫描图像，保留已识别的文本、批注和链接。
+	Close group	关闭分组
+	Code set	代码集
+	Comb characters:	字符格数：
+	Combine engines	组合识别引擎
+	Comment under the pointer	指针下方的批注
+	Comments of this kind have no tool to set defaults for	此类批注没有可设置默认值的工具
+	Corrected text	校正后的文本
+	Couldn't open {name}: {reason}	无法打开 {name}：{reason}
+	Couldn't show the file picker: {e}	无法显示文件选择器：{e}
+	Create PDF from Images	从图像创建 PDF
+	Creep:	装订爬移补偿：
+	Custom calculation script:	自定义计算脚本：
+	Custom properties	自定义属性
+	Custom scale	自定义缩放
+	Custom stamp	自定义图章
+	Custom stamps	自定义图章
+	Custom text	自定义文本
+	Custom zoom (%)	自定义缩放（%）
+	Delete page?	删除页面？
+	Despeckle	去除斑点
+	Detecting paper…	正在检测纸张…
+	Differences	差异
+	Digital IDs	数字标识
+	Document view	文档视图
+	Downloaded measurements.	已下载测量结果。
+	Drop to add the files	拖放以添加文件
+	Drop to open the files	拖放以打开文件
+	Duplicate tab	复制标签页
+	Edge shadow removal	去除边缘阴影
+	Edit attachment description	编辑附件说明
+	Edit description	编辑说明
+	Edit toolbar	编辑工具栏
+	Engine	引擎
+	Enhance	增强
+	Enhance Scanned File	增强扫描文件
+	Enhance scanned file…	增强扫描文件…
+	Enhancing scans… image {d} of {t}	正在增强扫描图像… 共 {t} 张，正在处理第 {d} 张
+	Enhancing the scanned pages was cancelled	已取消增强扫描页面
+	Enter valid page numbers	请输入有效的页码
+	Esc leaves full screen	按 Esc 退出全屏
+	Evens out the paper so a grey or yellowed background turns white, and darkens faint strokes. 0 is off.	均匀处理纸张底色，使灰色或发黄的背景变白，并加深较淡的笔画。设为 0 可关闭。
+	Exporting	正在导出
+	Figure	图形
+	Files you open in PdfCraft appear here	你在 PdfCraft 中打开的文件会显示在这里
+	Filters	滤镜
+	Finish the save in progress before starting another.	请等待当前保存完成，再开始另一次保存。
+	Fixed 1 hairline on 1 page	已修复 1 页上的 1 条极细线
+	Fixed {n} hairlines on 1 page	已修复 1 页上的 {n} 条极细线
+	Form mode	表单模式
+	Freehand-Highlight	手绘高亮
+	From page	起始页
+	Full screen fills the screen with one page at a time	全屏时每次显示一页
+	Full screen mode with menu bar	带菜单栏的全屏模式
+	General & Interface	常规与界面
+	Group name	分组名称
+	Header and footer text	页眉和页脚文本
+	Held for a capture	已保留，等待抓取
+	Highlight Style	高亮样式
+	Horizontal offset from centre	相对于中心的水平偏移
+	Image resolution	图像分辨率
+	Inherit Zoom	继承缩放比例
+	Invert middle-button drag	反转中键拖动方向
+	Italic is determined by the selected document font	是否使用斜体取决于所选文档字体
+	Its {standard} identification couldn't be kept, so the file no longer says it conforms to {standard}.	无法保留 {standard} 标识，因此文件不再声明符合 {standard}。
+	Its {standard} identification was written back on its own.	已单独写回 {standard} 标识。
+	Left margin	左边距
+	Level {n}	第 {n} 级
+	Lightens shadows along the edges of the scan, such as a book's gutter or a copier's dark border	减淡扫描边缘的阴影，例如书脊内侧或复印产生的暗边
+	Limit characters:	字符数上限：
+	Line Style	线型
+	Line Thickness	线宽
+	Line ending {n}	线端样式 {n}
+	Link Type	链接类型
+	Look	外观
+	Marked content	带标记内容
+	Modes	模式
+	Move to another group	移至其他分组
+	Moves each sheet's pages toward the fold by this much more than the sheet outside it, so the margins match once the booklet is folded and trimmed.	每张纸上的页面比外侧相邻纸张多向折线移动此距离，使小册子折叠并裁切后页边距一致。
+	My stamps	我的图章
+	Navigation rail side	导航栏位置
+	New bookmarks from text styles	根据文本样式创建书签
+	New bookmarks from text styles…	根据文本样式创建书签…
+	New group	新建分组
+	New tab in group	在分组中打开新标签页
+	No free file name for {name}	找不到可用的文件名来保存 {name}
+	No scanned pages were cleaned up.	没有清理任何扫描页面。
+	Not added: {names}. Combine takes PDFs, images and text files.	未添加 {names}。合并功能支持 PDF、图像和文本文件。
+	OCR options	OCR 选项
+	Opening web and email links is disabled in the offline edition.	离线版禁止打开网页和电子邮件链接。
+	Operation:	操作：
+	Optimizing	正在优化
+	Optimizing… reading page {d} of {t}	正在优化… 共 {t} 页，正在读取第 {d} 页
+	Optimizing… reading the pages	正在优化… 正在读取页面
+	Original: {n} pages. Replacement: pages {a} to {b} of {m}.	原文档共 {n} 页。替换范围为替换文档（共 {m} 页）的第 {a} 至 {b} 页。
+	Overlay text source	覆盖文本来源
+	PDF/A and PDF/UA	PDF/A 和 PDF/UA
+	PDF/A problems	PDF/A 检查发现的问题
+	Page Properties	页面属性
+	Page Setup…	页面设置…
+	Page actions	页面操作
+	Page content	页面内容
+	Page length	页面长度
+	Page number format	页码格式
+	Page properties…	页面属性…
+	Page setup dialog is not available on this system.	此系统不支持页面设置对话框。
+	Page {page}: {reading} {label}	第 {page} 页：{reading} {label}
+	Page {page}: {reason}	第 {page} 页：{reason}
+	Pages to read	要识别的页面
+	Panning or auto-scrolling with the middle (wheel) button moves the page the other way.	使用中键（滚轮键）平移或自动滚动时，页面向相反方向移动。
+	Part of the selected text is on a page whose text could not be read, so nothing was marked for redaction. Mark that page with a box instead.	选区中有一页的文字无法读取，因此未添加任何涂黑标记。请在该页上框选要涂黑的区域。
+	PdfCraft's checks found no problems for {level}. This is not a validator result.	PdfCraft 的 {level} 检查未发现问题。正式验证结果请以专用验证器为准。
+	PdfCraft's checks now find no problems for {level}. This is not a validator result. Save to keep the changes.	PdfCraft 重新执行 {level} 检查后未发现问题。正式验证结果请以专用验证器为准。请保存更改。
+	Picture	图像
+	Pictures	图像
+	Pin tab	固定标签页
+	Re-reading the page…	正在重新识别页面…
+	Re-reading the region…	正在重新识别区域…
+	Reading the drawing for snapping…	正在读取图形，以便对齐到吸附点…
+	Real distance	实际距离
+	Recognizing text	正在识别文本
+	Redacted area	已涂黑区域
+	Remove from group	从分组移除
+	Remove scan speckle	去除扫描斑点
+	Removes isolated dark specks such as dust and scanner noise. The only filter black and white scans take.	去除灰尘和扫描噪声等孤立暗点。黑白扫描件仅支持此滤镜。
+	Replace it	替换
+	Reset side panels	重置侧面板
+	Review the recognition, then Accept to write the editable document	校对识别结果，然后选择“接受”以写入可编辑文档
+	Right margin	右边距
+	Rules	规则
+	Save changes to “{name}” before quitting?	退出前保存对“{name}”的更改吗？
+	Saved measurements: {n}	已保存 {n} 项测量结果
+	Saved signatures	已保存的签名
+	Scanned pages are already being enhanced	正在增强扫描页面
+	Search for	查找
+	Search results	搜索结果
+	Selected link	已选链接
+	Selected object	已选对象
+	Selected objects	已选对象
+	Selects paper size and orientation from the printer driver. For paper tray, print quality or other driver defaults, use Properties…	通过打印机驱动选择纸张大小和方向。要设置纸盒、打印质量或其他驱动默认选项，请打开“属性”…
+	Show or hide the Tools panel	显示或隐藏工具面板
+	Show or hide the side panel	显示或隐藏侧面板
+	Show tab numbers	显示标签页编号
+	Signature actions	签名操作
+	Signature photo	签名照片
+	Signature preview	签名预览
+	Signed and saved, but the form's postSign script couldn't finish: {e}	文档已签名并保存，但表单的签名后脚本未能执行完毕：{e}
+	Skip	跳过
+	Snapshot area	截图区域
+	Space usage is unavailable for this file.	无法分析此文件的空间占用情况。
+	Special:	特殊格式：
+	Split by	拆分方式
+	Split view documents	分屏查看文档
+	Step to add	要添加的步骤
+	Straighten pages scanned sideways or upside down	将侧向或倒置的扫描页面转正
+	Straighten skewed text lines	纠正文字行的倾斜
+	Strategy	策略
+	Supported files	支持的文件类型
+	Switch to List view to change the pages it takes	切换到列表视图即可修改所选页面
+	Tab Order	Tab 键导航顺序
+	Tab group	标签页分组
+	Table cells	表格单元格
+	Tag properties	标记属性
+	Text box actions	文本框操作
+	That didn't work: an internal error stopped it ({m}).	操作因内部错误中止（{m}）。
+	The Windows store's digital IDs couldn't be listed: {e}	无法列出 Windows 证书存储中的数字标识：{e}
+	The browser's print dialog decides copies, two-sided printing and colour.	份数、双面打印和颜色由浏览器的打印对话框设置。
+	The creep moves the innermost sheet's pages too far for this many pages. Reduce Creep.	当前页数下，爬移补偿会使最内层纸张上的页面移动过多。请减小补偿值。
+	The date language can't be used.	无法使用所选日期语言。
+	The date pattern can't be used.	无法使用所选日期格式。
+	The dock does not allow that change to this panel	停靠区域不支持对该面板进行这项更改
+	The document changed while the dialog was open, so nothing was changed. Delete the pages again.	打开对话框期间文档已更改，本次未删除任何内容。请重新删除所选页面。
+	The document changed while the dialog was open, so nothing was changed. Open Page properties again to set the tab order.	打开对话框期间文档已更改，本次未应用更改。请重新打开“页面属性”以设置 Tab 键导航顺序。
+	The document changed while the dialog was open, so nothing was changed. Open the description editor again.	打开对话框期间文档已更改，本次未应用更改。请重新打开说明编辑器。
+	The document changed while you were choosing a file, so nothing was changed.	选择文件时文档已更改，本次未应用任何更改。
+	The document changed. Reopen Document Properties to edit the current version.	文档已更改。请重新打开“文档属性”以编辑当前版本。
+	The document refused these properties. Correct them and try again.	文档无法接受这些属性。请更正后重试。
+	The document was closed before it could be saved.	文档在保存前已关闭。
+	The document's XMP metadata held the redacted text and was removed.	文档的 XMP 元数据包含待涂黑的文字，现已移除该元数据。
+	The field table could not be added.	无法添加字段表。
+	The form asks for the attached file {name}, which this document doesn't have.	表单需要附件 {name}，但该文档未包含此附件。
+	The image is marked for redaction. Apply it with Redact a PDF	图像已标为待涂黑。请在“PDF 涂黑”工具中应用
+	The page can't be previewed	无法预览此页
+	The pages were extracted but not deleted, because the document changed while you were choosing a folder.	页面已提取。选择文件夹时原文档发生更改，因此未删除原页面。
+	The photo could not be read.	无法读取照片。
+	The printer's paper sizes are still being read	仍在读取打印机支持的纸张大小
+	The re-read was cancelled; the words are unchanged	已取消重新识别，原文字保持不变
+	There are no pages in that range	所选范围内没有页面
+	There is no document to print.	没有可打印的文档。
+	This document has no text to make bookmarks from.	此文档没有可用于创建书签的文本。
+	This document lists no layers to show.	此文档没有可显示的图层。
+	This script is too long to edit here ({kib} KiB); its start is shown. It is kept as it is.	脚本过长（{kib} KiB），无法在此编辑。仅显示开头，脚本保持原样。
+	To page	结束页
+	Toolbar	工具栏
+	Top margin	上边距
+	Turn off so that only Ctrl+L (⌘L on macOS) leaves full screen, as for a kiosk display.	关闭此项后，只能按 Ctrl+L（macOS 为 ⌘L）退出全屏，例如用于自助展示。
+	Turn off to keep the page display, such as continuous scrolling, in full screen.	关闭此项可在全屏中保留原有页面显示方式，例如连续滚动。
+	Unpin tab	取消固定标签页
+	Unspecified	未指定
+	Unsupported measurements: {n}	有 {n} 项测量结果不受支持
+	Use Column Order	按列排序
+	Use Document Structure	按文档结构排序
+	Use Row Order	按行排序
+	Validation	验证
+	Vertical offset from centre	相对于中心的垂直偏移
+	Working	正在处理
+	bold	粗体
+	italic	斜体
+	the file has no content	文件没有内容
+	the new document could not be opened	无法打开新文档
+	to (of {n})	至（共 {n} 页）
+	{font}, {size} pt	{font}，{size} 磅
+	{list} and {last}	{list}和{last}
+	{name} (pinned)	{name}（已固定）
+	{name}: Click to collapse, right-click to edit	{name}：单击可折叠，右键单击可编辑
+	{name}: Click to expand	{name}：单击可展开
+	{n} lines	{n} 行
