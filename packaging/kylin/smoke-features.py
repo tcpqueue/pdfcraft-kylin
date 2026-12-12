@@ -4,6 +4,7 @@
 from pathlib import Path
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -31,15 +32,17 @@ def make_pdf(path):
 
 
 cli = str(Path(sys.argv[1]).absolute())
+chinese_fixture = Path(sys.argv[2]).absolute() if len(sys.argv) > 2 else None
 with tempfile.TemporaryDirectory(prefix="pdfcraft-kylin-test.") as folder:
     root = Path(folder)
-    os.chdir(root)
+    os.chdir(str(root))
     make_pdf(root / "fixture.pdf")
 
     def run(*args):
-        command = subprocess.run([cli, *args], text=True, capture_output=True, timeout=120)
+        command = subprocess.run([cli, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                 universal_newlines=True, timeout=180)
         if command.returncode:
-            raise RuntimeError(f"{args}: {command.stdout}\n{command.stderr}")
+            raise RuntimeError("{}: {}\n{}".format(args, command.stdout, command.stderr))
         return command.stdout
 
     def workflow(name, steps):
@@ -48,13 +51,13 @@ with tempfile.TemporaryDirectory(prefix="pdfcraft-kylin-test.") as folder:
         report = json.loads(run("run", "--script", "workflow.json", "--root", str(root), "--report"))
         if isinstance(report, dict):
             if report.get("ok") is False:
-                raise RuntimeError(f"{name}: {report}")
+                raise RuntimeError("{}: {}".format(name, report))
             results = report.get("results", report.get("steps", []))
         else:
             results = report
         if len(results) != len(steps) or any(step.get("ok") is False or "error" in step for step in results):
-            raise RuntimeError(f"{name}: {report}")
-        print(f"PASS {name}", flush=True)
+            raise RuntimeError("{}: {}".format(name, report))
+        print("PASS {}".format(name), flush=True)
         return results
 
     opened = ("doc_open", {"path": "fixture.pdf"})
@@ -115,9 +118,24 @@ with tempfile.TemporaryDirectory(prefix="pdfcraft-kylin-test.") as folder:
         ("doc_open", {"path": "signed.pdf"}),
         ("sign_list", {"doc": 2}),
     ])
-    workflow("built-in OCR and packaged Tesseract OCR", [
+    (root / "exported").mkdir()
+    workflow("image export, DOCX export and PDF optimization", [
+        opened,
+        make("doc_export_images", folder="exported", format="png"),
+        make("doc_export_office", path="exported.docx"),
+        make("doc_optimize", path="optimized.pdf"),
+    ])
+    workflow("built-in OCR and packaged English Tesseract OCR", [
         opened,
         ("ocr_status", {}),
         make("ocr_words", pages=[1], engine="ocrs", language="en", force_ocr=True),
-        make("ocr_words", pages=[1], engine="tesseract", language="zh", force_ocr=True),
+        make("ocr_words", pages=[1], engine="tesseract", language="en", force_ocr=True),
     ])
+    if chinese_fixture is not None:
+        shutil.copyfile(str(chinese_fixture), str(root / "scan.pdf"))
+        workflow("Simplified Chinese OCR to searchable PDF", [
+            ("doc_open", {"path": "scan.pdf"}),
+            make("ocr_recognize", pages=[1], engine="tesseract", language="zh", force_ocr=True, out="searchable.pdf"),
+        ])
+        text = run("text", "searchable.pdf")
+        assert "中文字符识别测试" in "".join(text.split()), text

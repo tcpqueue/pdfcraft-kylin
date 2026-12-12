@@ -15,7 +15,7 @@ use pdfcraft_render::text::TextFilter;
 use pdfcraft_render::{PageInfo, PageRenderer, RenderConfig, RenderRequest, RequestKind};
 
 pub use pdfcraft_ocr::{
-    ConfidenceBand, DETECTION_MODEL, LANGUAGES, Line, MergeStrategy, Models, Ocr, OcrError, OcrImage, PlacedWord, RECOGNITION_MODEL, Recognizer,
+    ConfidenceBand, DETECTION_MODEL, Line, MergeStrategy, Models, Ocr, OcrError, OcrImage, PlacedWord, RECOGNITION_MODEL, Recognizer,
     StrategyOutcome, Word, band_for, is_suspect, lines_from_json, low_confidence,
 };
 
@@ -23,6 +23,12 @@ use crate::{DocId, Edit, EditError, Session};
 
 pub mod dictionary;
 pub(crate) mod layer;
+
+pub const LANGUAGES: &[(&str, &str)] = if crate::build_info::OFFLINE_EDITION && !cfg!(target_arch = "wasm32") {
+    &[("en", "English"), ("zh", "Chinese (Simplified)"), ("zh-tw", "Chinese (Traditional)")]
+} else {
+    pdfcraft_ocr::LANGUAGES
+};
 
 /// Bound recognition/review inputs before cloning or planning glyphs.
 pub fn validate_ocr_words<'a>(words: impl IntoIterator<Item = &'a PlacedWord>) -> Result<usize, String> {
@@ -536,6 +542,11 @@ fn configured_tesseract(settings: &OcrSettings) -> Option<String> {
 /// asks for. "Automatic" is an ensemble when both engines are available; a named engine that
 /// cannot start fails with its cause named.
 pub fn recognizers(settings: &OcrSettings) -> Result<Recognizers, String> {
+    if crate::build_info::OFFLINE_EDITION && matches!(settings.language.as_str(), "zh" | "zh-tw") {
+        let configured = configured_tesseract(settings);
+        let primary = tesseract_engine(configured.as_deref()).ok_or_else(tesseract_unavailable)?;
+        return Ok(Recognizers { primary, secondary: None });
+    }
     // The Tesseract probe (a `--list-langs` process) runs before any static mutex is taken, so
     // recognition on other threads is never blocked behind someone's discovery. A job that
     // names its engines never starts it: only Tesseract and Automatic read anything from it,

@@ -1,4 +1,12 @@
 # PdfCraft Kylin additional interface strings.
+	Chinese (Simplified)	簡體中文
+	Chinese (Traditional)	繁體中文
+	Border	框線
+	DPI	解析度（DPI）
+	Frame	外框
+	pt	點
+	You are viewing revision {rev} of “{from}”. It is a snapshot: changes here won't affect the original.	目前正在檢視「{from}」的第 {rev} 個修訂版。此為快照，此處的變更不會影響原始檔。
+	You are viewing the signed version of “{from}” (revision {rev}). It is a snapshot: changes here won't affect the original.	目前正在檢視「{from}」已簽署的版本（第 {rev} 個修訂版）。此為快照，此處的變更不會影響原始檔。
 	1 line	1 行
 	A form field has text that can't be kept yet.	有一個表單欄位包含暫時無法保留的文字。
 	A script edited here can be at most 256 KiB long; that change wasn't made.	此處編輯的指令碼最多為 256 KiB，本次更改未應用。

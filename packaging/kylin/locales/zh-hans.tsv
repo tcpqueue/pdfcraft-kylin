@@ -1,4 +1,8 @@
 # PdfCraft Kylin additional interface strings.
+	Chinese (Simplified)	简体中文
+	Chinese (Traditional)	繁体中文
+	DPI	分辨率（DPI）
+	pt	磅
 	1 line	1 行
 	A form field has text that can't be kept yet.	有一个表单字段包含暂时无法保留的文本。
 	A script edited here can be at most 256 KiB long; that change wasn't made.	此处编辑的脚本最多为 256 KiB，本次更改未应用。
