@@ -135,7 +135,8 @@ with tempfile.TemporaryDirectory(prefix="pdfcraft-kylin-test.") as folder:
         shutil.copyfile(str(chinese_fixture), str(root / "scan.pdf"))
         workflow("Simplified Chinese OCR to searchable PDF", [
             ("doc_open", {"path": "scan.pdf"}),
-            make("ocr_recognize", pages=[1], engine="tesseract", language="zh", force_ocr=True, out="searchable.pdf"),
+            make("ocr_recognize", pages=[1], engine="tesseract", language="zh", force_ocr=True),
+            make("doc_save", path="searchable.pdf"),
         ])
         text = run("text", "searchable.pdf")
         assert "中文字符识别测试" in "".join(text.split()), text

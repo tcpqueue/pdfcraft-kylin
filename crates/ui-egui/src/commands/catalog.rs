@@ -2,7 +2,8 @@
 //! menu-only id, and one [`CommandState`] row per command, so the menus, the palette and the shortcuts read one
 //! enabled, checked and hint rule.
 
-use std::sync::OnceLock;
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
 
 use craft::keymap::{Key, Mods};
 use craft::menu::Chord;
@@ -45,6 +46,8 @@ const FRAMEWORK_EDIT: &[&str] = &["edit.copy", "edit.paste"];
 
 static CATALOG_WIN: OnceLock<Option<AppCatalog>> = OnceLock::new();
 static CATALOG_MAC: OnceLock<Option<AppCatalog>> = OnceLock::new();
+type LocalizedCatalogs = HashMap<(bool, &'static str), Option<AppCatalog>>;
+static KYLIN_CATALOGS: OnceLock<Mutex<LocalizedCatalogs>> = OnceLock::new();
 
 /// What a command is to the keymap: a toggle or a radio choice for the ones that carry a checked state.
 fn kind_of(id: &str) -> CommandKind {
@@ -71,6 +74,10 @@ fn kind_of(id: &str) -> CommandKind {
 pub(crate) fn catalog(mac: bool) -> Result<AppCatalog, CommandDefError> {
     let mut defs: Vec<CommandDef> = Vec::new();
     let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let localized = pdfcraft_engine::build_info::OFFLINE_EDITION;
+    let label_of = |id: &str, label: &str| {
+        if localized { crate::i18n::menu_label(id, label) } else { label.to_string() }
+    };
     let mut push = |def: CommandDef, chords: Vec<Chord>| {
         if !seen.insert(def.command.id.clone()) {
             return;
@@ -84,7 +91,7 @@ pub(crate) fn catalog(mac: bool) -> Result<AppCatalog, CommandDefError> {
         defs.push(chords.into_iter().fold(def, |def, chord| def.with_default(Binding::new(chord))));
     };
     for spec in engine::COMMANDS.iter().filter(|s| engine::available(s) && !FRAMEWORK_EDIT.contains(&s.id)) {
-        let mut def = CommandDef::new(CommandRef::new(spec.id), spec.label, Scope::app());
+        let mut def = CommandDef::new(CommandRef::new(spec.id), label_of(spec.id, spec.label), Scope::app());
         if !spec.icon.is_empty() {
             def = def.with_icon(spec.icon);
         }
@@ -93,10 +100,10 @@ pub(crate) fn catalog(mac: bool) -> Result<AppCatalog, CommandDefError> {
         push(def, chords);
     }
     for (id, label, shortcut) in EXTRA.iter().filter(|(id, ..)| !FRAMEWORK_EDIT.contains(id)) {
-        push(CommandDef::new(CommandRef::new(*id), *label, Scope::app()), shortcut.and_then(menus::chord).into_iter().collect());
+        push(CommandDef::new(CommandRef::new(*id), label_of(id, label), Scope::app()), shortcut.and_then(menus::chord).into_iter().collect());
     }
     for (id, label, icon) in CATALOG_ONLY {
-        let mut def = CommandDef::new(CommandRef::new(*id), *label, Scope::app()).with_icon(*icon);
+        let mut def = CommandDef::new(CommandRef::new(*id), label_of(id, label), Scope::app()).with_icon(*icon);
         if *id == DOCUMENT {
             // Window ▸ switching tabs stays available under the full-screen prompt (gated still blocks it under other modals).
             def = def.with_modal(ModalRule::Always);
@@ -104,7 +111,13 @@ pub(crate) fn catalog(mac: bool) -> Result<AppCatalog, CommandDefError> {
         push(def, Vec::new());
     }
     // The platform catalogs have different bindings, so switching between them rebuilds the keymap.
-    AppCatalog::new(defs, u64::from(mac))
+    let language_revision = if localized {
+        let code = crate::i18n::current().code();
+        crate::i18n::LANGUAGES.iter().position(|lang| lang.code == code).unwrap_or(0) as u64 * 2
+    } else {
+        0
+    };
+    AppCatalog::new(defs, u64::from(mac) + language_revision)
 }
 
 /// The chords a registry command takes beside its own shortcut: Alt+← / Alt+→ (⌥ on macOS) go back and forward
@@ -123,6 +136,11 @@ fn second_chords(id: &str) -> Vec<Chord> {
 
 /// The catalog for this platform's chords, built once.
 pub(crate) fn shared_catalog(mac: bool) -> Option<AppCatalog> {
+    if pdfcraft_engine::build_info::OFFLINE_EDITION {
+        let key = (mac, crate::i18n::current().code());
+        let mut catalogs = KYLIN_CATALOGS.get_or_init(|| Mutex::new(HashMap::new())).lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        return catalogs.entry(key).or_insert_with(|| catalog(mac).ok()).clone();
+    }
     let cell = if mac { &CATALOG_MAC } else { &CATALOG_WIN };
     cell.get_or_init(|| catalog(mac).ok()).clone()
 }
