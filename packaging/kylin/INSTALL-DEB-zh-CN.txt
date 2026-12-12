@@ -1,0 +1,28 @@
+PdfCraft 银河麒麟桌面版离线 DEB 安装
+
+选择一个安装包
+
+  amd64：V10 2020 x86_64、V10 SP1 2503 x86_64。
+  arm64：V10 SP1 2503 ARM64（aarch64）。
+  可在麒麟终端执行 uname -m 查看架构。
+
+安装与升级
+
+  复制对应 .deb 到内网机，在文件管理器里双击并选择“安装”。
+  系统级安装可能要求输入管理员密码。完成后在菜单搜索 PdfCraft。
+  内置图形运行库、Tesseract、简繁中文和英文 OCR 模型随包安装。
+
+  没有关联图形安装器时，在该文件所在目录执行：
+    sudo dpkg -i ./pdfcraft-kylin_0.23.2-kylin3_amd64.deb
+  ARM64 机器请把示例命令中的 amd64 改为 arm64。
+
+  后续直接安装版本号更高的同架构 .deb 即可离线升级。
+  已使用原 tar.gz 包按用户安装时，建议先用原包运行
+  bash install.sh --uninstall 清理旧菜单和程序，再安装 .deb。
+  偏好设置和 PDF 文件会保留。
+
+启动、卸载和检查
+
+  图形入口 pdfcraft-kylin，命令行入口 pdfcraft-kylin-cli。
+  在软件管理器卸载 PdfCraft，或执行 sudo dpkg -r pdfcraft-kylin。
+  在安装包目录执行 sha256sum -c SHA256SUMS.txt 可检查文件。

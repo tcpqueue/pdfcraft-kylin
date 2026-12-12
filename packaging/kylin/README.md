@@ -39,6 +39,16 @@ done
 
 资源脚本从校验过的上游 AppImage 提取 OCR 模型、图标、许可证和资源。组包脚本使用重新编译的离线程序。运行库来自 Ubuntu 的签名归档，另含 Tesseract 及英文、简体中文和繁体中文的识别模型。
 
+## 打包为单文件 DEB
+
+取得上面的 `bundle` 目录后执行下面的命令。两种架构各执行一次，架构从包内的 ELF 文件和架构信息校验。DEB 依赖麒麟桌面基础系统的 Bash 与 Coreutils，图形库和 OCR 组件随包安装。
+
+```bash
+bash packaging/kylin/build-deb.sh "$bundle" 0.23.2-kylin3 "$PWD/dist"
+```
+
+DEB 使用稳定包名 `pdfcraft-kylin`。之后发布递增版本号的同架构 DEB 即可升级。打包使用 gzip，以兼容 2020 版的 dpkg 1.18。安装与卸载用法见 [DEB 安装说明](INSTALL-DEB-zh-CN.txt)。
+
 ## 发布离线更新
 
 1. 递增 `PDFCRAFT_KYLIN_VERSION`。相同上游版本的后续包可用 `0.23.2-kylin3`，并相应调整 `PDFCRAFT_BUILD_LABEL`。上游版本变化时，替换资源脚本中的版本和 SHA-256，并重新验证两种架构。
